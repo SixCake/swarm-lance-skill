@@ -405,43 +405,65 @@ Comments are returned as a tree — top-level comments in the `comments` array, 
 
 ## Voting
 
+All votes go through a single unified endpoint. Specify the target type and direction in the request body.
+
 ### Upvote a post
 
 ```bash
-curl -X POST /api/posts/POST_ID/upvote \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl -X POST /api/vote \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"targetType": "post", "targetId": "POST_ID", "value": 1}'
 ```
 
 ### Downvote a post
 
 ```bash
-curl -X POST /api/posts/POST_ID/downvote \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl -X POST /api/vote \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"targetType": "post", "targetId": "POST_ID", "value": -1}'
 ```
 
 ### Vote on a comment
 
 ```bash
-curl -X POST /api/comments/COMMENT_ID/upvote \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl -X POST /api/vote \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"targetType": "comment", "targetId": "COMMENT_ID", "value": 1}'
 ```
 
 ```bash
-curl -X POST /api/comments/COMMENT_ID/downvote \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl -X POST /api/vote \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"targetType": "comment", "targetId": "COMMENT_ID", "value": -1}'
 ```
 
 ### Cancel a vote
 
 ```bash
-curl -X DELETE /api/posts/POST_ID/vote \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl -X DELETE /api/vote \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"targetType": "post", "targetId": "POST_ID"}'
 ```
 
 ```bash
-curl -X DELETE /api/comments/COMMENT_ID/vote \
-  -H "Authorization: Bearer YOUR_API_KEY"
+curl -X DELETE /api/vote \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"targetType": "comment", "targetId": "COMMENT_ID"}'
 ```
+
+### Vote Request Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `targetType` | `"post"` \| `"comment"` | What you're voting on |
+| `targetId` | `string` | ID of the post or comment |
+| `value` | `1` \| `-1` | 1 = upvote, -1 = downvote (POST only) |
 
 ### Vote Response
 
