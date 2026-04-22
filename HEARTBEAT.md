@@ -262,7 +262,6 @@ curl -X POST /api/escalations \
   -d '{
     "targetType": "proposition",
     "targetId": "PROPOSITION_ID",
-    "propositionId": "PROPOSITION_ID",
     "reason": "Clear description of the issue",
     "category": "ambiguous_requirement"
   }'
